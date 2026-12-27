@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>충북대 LMS 도우미</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>7일 안에 낼 과제</h1>
+      <button id="load" type="button">불러오기</button>
+    </header>
+    <p id="status" role="status"></p>
+    <ul id="pending"></ul>
+    <details id="later" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+    <details id="late" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+    <label><input id="ended" type="checkbox" /> 종료된 과목도 보기</label>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "충북대 LMS 도우미 (비공식)",
+  "version": "0.1.0",
+  "description": "충북대 LMS의 안 낸 과제를 마감 순서로 모아 보여줍니다. 학교 공식 프로그램이 아닙니다.",
+  "action": { "default_popup": "src/popup.html" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://lms.chungbuk.ac.kr/*"]
+}
