@@ -1,7 +1,7 @@
 export const LMS = 'https://lms.chungbuk.ac.kr';
 
-const text = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
-const idFrom = (href) => (href?.match(/[?&]id=(\d+)/) ?? [])[1];
+export const text = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+export const idFrom = (href) => (href?.match(/[?&]id=(\d+)/) ?? [])[1];
 
 export function isLoggedIn(doc) {
   return Boolean(doc.querySelector('a[href*="/login/logout.php"]'));
@@ -65,6 +65,12 @@ export function overdue(assignments, now) {
   return assignments
     .filter((a) => !a.submitted && a.due !== null && a.due <= now)
     .sort((a, b) => b.due - a.due);
+}
+
+export function submittedSoon(assignments, now) {
+  return assignments
+    .filter((a) => a.submitted && a.due !== null && a.due > now && a.due - now <= WEEK)
+    .sort((a, b) => a.due - b.due);
 }
 
 // 00:00 is shown as 24:00 of the previous day, which is how people read a midnight deadline.

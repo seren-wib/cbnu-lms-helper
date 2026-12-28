@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
-import { formatDue, formatLeft, isLoggedIn, overdue, parseAssignments, parseCourses, parseDue, pending, splitByWeek } from '../src/parse.js';
+import { formatDue, formatLeft, isLoggedIn, overdue, parseAssignments, parseCourses, parseDue, pending, splitByWeek, submittedSoon } from '../src/parse.js';
 
 const doc = (body) => new JSDOM(`<html><body>${body}</body></html>`).window.document;
 const course = (id, badge, name) =>
@@ -44,6 +44,13 @@ test('keeps only the next 7 days up front', () => {
   const a = (id, due) => ({ id, due: parseDue(due), submitted: false });
   const { near, later } = splitByWeek([a('1', '2027-01-4 09:00'), a('2', '2027-01-11 09:00'), a('3', '-')], now);
   assert.deepEqual([near.map((x) => x.id), later.map((x) => x.id)], [['1'], ['2', '3']]);
+});
+
+test('lists submitted assignments due within 7 days', () => {
+  const now = parseDue('2026-12-28 10:00');
+  const a = (id, due, submitted) => ({ id, due: parseDue(due), submitted });
+  const all = [a('1', '2026-12-31 00:00', true), a('2', '2026-12-30 00:00', true), a('3', '2026-12-30 00:00', false), a('4', '2026-12-20 00:00', true)];
+  assert.deepEqual(submittedSoon(all, now).map((x) => x.id), ['2', '1']);
 });
 
 test('shows midnight as 24:00 of the previous day', () => {

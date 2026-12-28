@@ -1,3 +1,4 @@
+import { parseFiles } from './files.js';
 import { LMS, isLoggedIn, parseAssignments, parseCourses } from './parse.js';
 
 const GAP_MS = 500;
@@ -13,10 +14,11 @@ async function getPage(path) {
   return doc;
 }
 
-// Runs only when the user asks. One request per course, one at a time.
-export async function loadAssignments({ includeEnded, onProgress }) {
+// Runs only when the user asks. Two pages per course, one at a time.
+export async function loadAll({ includeEnded, onProgress }) {
   const courses = parseCourses(await getPage('/')).filter((c) => c.active || includeEnded);
   const assignments = [];
+  const files = [];
   const failed = [];
   for (const [i, course] of courses.entries()) {
     onProgress(i + 1, courses.length);
@@ -24,10 +26,12 @@ export async function loadAssignments({ includeEnded, onProgress }) {
     try {
       const doc = await getPage(`/mod/assign/index.php?id=${course.id}`);
       assignments.push(...parseAssignments(doc, course));
+      await wait(GAP_MS);
+      files.push(...parseFiles(await getPage(`/course/view.php?id=${course.id}`), course));
     } catch (error) {
       if (error instanceof NotLoggedInError) throw error;
       failed.push(course.name);
     }
   }
-  return { assignments, failed, courseCount: courses.length, loadedAt: Date.now() };
+  return { assignments, files, courses, failed, loadedAt: Date.now() };
 }

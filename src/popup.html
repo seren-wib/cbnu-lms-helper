@@ -7,19 +7,25 @@
   </head>
   <body>
     <header>
-      <h1>7일 안에 낼 과제</h1>
-      <button id="load" type="button">불러오기</button>
+      <span id="loaded-at"></span>
+      <button id="load" class="primary" type="button">불러오기</button>
     </header>
     <p id="status" role="status"></p>
-    <ul id="pending"></ul>
-    <details id="later" hidden>
-      <summary></summary>
-      <ul></ul>
-    </details>
-    <details id="late" hidden>
-      <summary></summary>
-      <ul></ul>
-    </details>
+    <main hidden>
+      <section>
+        <h2>7일 안에 낼 과제 <span id="near-count"></span></h2>
+        <ul id="near"></ul>
+        <details id="later" hidden><summary></summary><ul></ul></details>
+        <details id="submitted" hidden><summary></summary><ul></ul></details>
+        <details id="late" hidden><summary></summary><ul></ul></details>
+      </section>
+      <section>
+        <h2>안 받은 파일 <span id="file-count"></span><button id="get-all" type="button">모두 받기</button></h2>
+        <p id="download-status" role="status"></p>
+        <ul id="files"></ul>
+        <details id="courses" hidden><summary></summary><ul></ul></details>
+      </section>
+    </main>
     <label><input id="ended" type="checkbox" /> 종료된 과목도 보기</label>
     <script type="module" src="popup.js"></script>
   </body>
