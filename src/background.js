@@ -69,7 +69,12 @@ const handlers = {
   async download({ files }) {
     const { queue = [], active, failed = {} } = await local.get(['queue', 'active', 'failed']);
     const waiting = new Set([...queue, active?.file].filter(Boolean).map((f) => f.id));
-    const added = files.filter((f) => !f.viewOnly && !waiting.has(f.id));
+    const added = [];
+    for (const file of files) {
+      if (file.viewOnly || waiting.has(file.id)) continue;
+      waiting.add(file.id);
+      added.push(file);
+    }
     for (const file of added) delete failed[file.id];
     await local.set({ queue: [...queue, ...added], failed });
     await startNext();

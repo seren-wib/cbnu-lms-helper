@@ -3,12 +3,15 @@ import { idFrom, text } from './parse.js';
 const FOLDER = '충북대 LMS';
 const TYPES = { pdf: 'pdf', powerpoint: 'ppt', document: 'doc', spreadsheet: 'xls', archive: 'zip', image: '이미지' };
 
+// The course page can show the same file more than once.
 export function parseFiles(doc, course) {
   const files = [];
+  const seen = new Set();
   for (const item of doc.querySelectorAll('li.modtype_ubfile')) {
     const link = item.querySelector('a[href*="/mod/ubfile/view.php"]');
     const id = idFrom(link?.getAttribute('href'));
-    if (!id) continue;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
     const name = item.querySelector('.instancename');
     const hidden = text(name?.querySelector('.accesshide'));
     let title = text(name);
