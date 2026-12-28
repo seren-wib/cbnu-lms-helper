@@ -14,6 +14,12 @@ test('reads downloadable and view-only files', () => {
   assert.deepEqual(got.map((f) => [f.id, f.title, f.type, f.viewOnly, f.courseName]), [['1', 'w01', 'pdf', false, '과목9'], ['2', '2장', 'ppt', true, '과목9']]);
 });
 
+test('a file shown twice on the course page is listed once', () => {
+  const html = item(1, 'w05', 'pdf') + item(2, 'side_slides', 'archive') + item(1, 'w05', 'pdf');
+  const got = parseFiles(new JSDOM(html).window.document, course('9'));
+  assert.deepEqual(got.map((f) => f.id), ['1', '2']);
+});
+
 test('files already there on the first run are not new', () => {
   const state = applyLoaded({}, [course('1')], [file('10', '1')]);
   assert.deepEqual(newFiles([file('10', '1'), file('11', '1')], state.handled).map((f) => f.id), ['11']);
