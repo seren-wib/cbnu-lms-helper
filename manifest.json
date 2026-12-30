@@ -3,6 +3,12 @@
   "name": "충북대 LMS 도우미 (비공식)",
   "version": "0.2.0",
   "description": "충북대 LMS의 안 낸 과제와 아직 안 받은 강의 파일을 모아 보여줍니다. 학교 공식 프로그램이 아닙니다.",
+  "icons": {
+    "16": "src/icons/icon-16.png",
+    "32": "src/icons/icon-32.png",
+    "48": "src/icons/icon-48.png",
+    "128": "src/icons/icon-128.png"
+  },
   "action": {
     "default_popup": "src/popup.html"
   },
