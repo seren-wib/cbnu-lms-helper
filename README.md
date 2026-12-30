@@ -2,7 +2,7 @@
 
 An unofficial Chrome extension for Chungbuk National University students that puts unsubmitted LMS assignments and new lecture files from every course on one screen.
 
-충북대 LMS(E-CAMPUS)의 안 낸 과제와 아직 안 받은 강의 파일을 모아 보여주는 비공식 Chrome 확장 프로그램입니다. 충북대학교가 만들거나 승인한 프로그램이 아닙니다.
+충북대 LMS(E-CAMPUS)의 미제출 과제와 아직 안 받은 강의 파일을 모아 보여주는 비공식 Chrome 확장 프로그램입니다. 충북대학교가 만들거나 승인한 프로그램이 아닙니다.
 
 > [!NOTE]
 > Early development. It is not on the Chrome Web Store yet.
@@ -14,7 +14,7 @@ Requires Google Chrome and a [CBNU LMS](https://lms.chungbuk.ac.kr) account.
 1. Download this repository: **Code** > **Download ZIP**, then unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder.
-4. Log in to the LMS, open the extension and click **불러오기**.
+4. Log in to the LMS, open the extension, click **동의하고 시작** once, then click **불러오기**.
 
 Assignments due within 7 days appear first. Later, submitted and overdue ones are folded below.
 
