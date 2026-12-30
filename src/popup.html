@@ -6,6 +6,19 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
+    <section id="consent" hidden>
+      <h2>시작하기 전에</h2>
+      <p>이 확장 프로그램은 충북대 LMS에서 아래 정보를 읽어 이 브라우저에만 저장합니다.</p>
+      <ul>
+        <li>과목 이름</li>
+        <li>과제 제목, 마감, 제출 여부</li>
+        <li>강의 파일 이름, 종류, 받거나 열어본 상태</li>
+      </ul>
+      <p>미제출 과제와 새 강의 파일을 보여주고 파일을 받는 데만 씁니다. 아이디와 비밀번호는 묻지 않습니다.</p>
+      <p><a href="https://seren-wib.github.io/nysoft/cbnu-lms-helper/privacy/" target="_blank">개인정보처리방침</a></p>
+      <button id="agree" class="primary" type="button">동의하고 시작</button>
+    </section>
+    <div id="app" hidden>
     <header>
       <span id="loaded-at"></span>
       <button id="load" class="primary" type="button">불러오기</button>
@@ -27,6 +40,7 @@
       </section>
     </main>
     <label><input id="ended" type="checkbox" /> 종료된 과목도 보기</label>
+    </div>
     <script type="module" src="popup.js"></script>
   </body>
 </html>

@@ -146,7 +146,18 @@ $('#load').addEventListener('click', load);
 $('#ended').addEventListener('change', (e) => chrome.storage.local.set({ includeEnded: e.target.checked }));
 chrome.storage.onChanged.addListener(refresh);
 
-const saved = await chrome.storage.local.get(['result', 'includeEnded']);
+function showApp(agreed) {
+  $('#consent').hidden = agreed;
+  $('#app').hidden = !agreed;
+}
+
+$('#agree').addEventListener('click', async () => {
+  await chrome.storage.local.set({ consent: true });
+  showApp(true);
+});
+
+const saved = await chrome.storage.local.get(['result', 'includeEnded', 'consent']);
+showApp(Boolean(saved.consent));
 $('#ended').checked = Boolean(saved.includeEnded);
 if (!saved.result?.files) $('#status').textContent = '불러오기를 누르면 과목을 하나씩 확인합니다.';
 await refresh();

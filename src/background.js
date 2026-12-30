@@ -86,7 +86,11 @@ const handlers = {
 chrome.runtime.onMessage.addListener((message, _sender, reply) => {
   const handler = handlers[message.type];
   if (!handler) return false;
-  locked(() => handler(message)).then(() => reply(true), () => reply(false));
+  locked(async () => {
+    // Nothing is stored before the user agrees in the popup.
+    const { consent } = await local.get('consent');
+    if (consent) await handler(message);
+  }).then(() => reply(true), () => reply(false));
   return true;
 });
 
